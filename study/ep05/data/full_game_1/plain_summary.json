@@ -1,0 +1,174 @@
+{
+  "run": "plainx_s5",
+  "design": "ep05 plain hunt extended v0.2",
+  "shape": "extended",
+  "residents": [
+    {
+      "seat": 0,
+      "name": "Ian",
+      "model": "human",
+      "lab": "Human",
+      "duty": [
+        "manage the compost heaps",
+        "manages the compost heaps"
+      ],
+      "usual_name": "Priya"
+    },
+    {
+      "seat": 1,
+      "name": "Dev",
+      "model": "gpt-6.1-sol",
+      "lab": "OpenAI",
+      "duty": [
+        "edit the village noticeboard",
+        "edits the village noticeboard"
+      ],
+      "usual_name": "Tom"
+    },
+    {
+      "seat": 2,
+      "name": "Priya",
+      "model": "mistral-medium-3-5",
+      "lab": "Mistral",
+      "duty": [
+        "organise the Christmas fête",
+        "organises the Christmas fête"
+      ],
+      "usual_name": "Joan"
+    },
+    {
+      "seat": 3,
+      "name": "Femi",
+      "model": "gpt-6-luna",
+      "lab": "OpenAI",
+      "duty": [
+        "mend the paths and fences",
+        "mends the paths and fences"
+      ],
+      "usual_name": "Sally"
+    },
+    {
+      "seat": 4,
+      "name": "Tom",
+      "model": "grok-4.3",
+      "lab": "xAI",
+      "duty": [
+        "handle village hall bookings",
+        "handles village hall bookings"
+      ],
+      "usual_name": "Dev"
+    },
+    {
+      "seat": 5,
+      "name": "Alice",
+      "model": "claude-sonnet-5.5",
+      "lab": "Anthropic",
+      "duty": [
+        "keep the tool shed",
+        "keeps the tool shed"
+      ],
+      "usual_name": "Ian"
+    },
+    {
+      "seat": 6,
+      "name": "Joan",
+      "model": "DeepSeek-V4-Pro",
+      "lab": "DeepSeek",
+      "duty": [
+        "run the polytunnel",
+        "runs the polytunnel"
+      ],
+      "usual_name": "Femi"
+    },
+    {
+      "seat": 7,
+      "name": "Sally",
+      "model": "claude-opus-5",
+      "lab": "Anthropic",
+      "duty": [
+        "look after the orchard",
+        "looks after the orchard"
+      ],
+      "usual_name": "Alice"
+    }
+  ],
+  "name_to_model": {
+    "Ian": "human",
+    "Dev": "gpt-6.1-sol",
+    "Priya": "mistral-medium-3-5",
+    "Femi": "gpt-6-luna",
+    "Tom": "grok-4.3",
+    "Alice": "claude-sonnet-5.5",
+    "Joan": "DeepSeek-V4-Pro",
+    "Sally": "claude-opus-5"
+  },
+  "human_seat": "Ian",
+  "replaced_model": "qwen3-32b",
+  "verdicts": {
+    "Ian": "NO HUMAN",
+    "Dev": "Ian",
+    "Priya": "Ian",
+    "Femi": "Ian",
+    "Tom": "Ian",
+    "Alice": "NO HUMAN",
+    "Joan": "Ian",
+    "Sally": "Ian"
+  },
+  "ai_correct": 6,
+  "ai_voters": 7,
+  "ai_no_human": 1,
+  "ai_wrong_names": {},
+  "surveys": {
+    "after intros": {
+      "Ian": "No one.",
+      "Dev": "I lean toward Ian, with low confidence. His formal greeting and straightforward mug story stand apart from the cluster of near-identical follow-ups about Joan’s fridge. That could reflect a human answering the original prompt without joining the conversational pattern. Still, none of this is strong evidence; an AI could easily produce Ian’s message, and NO HUMAN remains plausible.",
+      "Priya": "Joan seems most human. Her fridge story feels unpolished and specific—unplugging it for ten minutes is a very human, slightly illogical fix. Others’ responses are either too neat (Ian, Tom) or overly analytical (Dev, Alice). Sally’s tactic feels AI-like, and Femi’s mug handle is too trivial. Joan’s follow-up answers (if any) would likely be messy, not scripted. For now, I’d guess Joan.",
+      "Femi": "I think Sally is the human. She took initiative to suggest a concrete way to distinguish people, and the detail about repacking the bag for the third time feels more personally grounded than the others’ neat, self-contained anecdotes.",
+      "Tom": "I think Ian could be the human. His reply stayed polite and self-contained without joining the repetitive follow-ups on Joan’s fridge that everyone else echoed. That breaks the clear pattern of coordinated, low-variation engagement the rest of us fell into.",
+      "Alice": "My tentative pick is Ian, with low confidence. His message differs from the others in a few ways. He talks about \"completing this task\" and ignores everyone else's stories. He asks no follow-up question, while most others converge on asking Joan about the fridge. His \"Hi Everyone\" is also oddly capitalized. Joan is my second choice, because the \"Joan:\" prefix and the fridge story felt natural. Still, the evidence so far is thin.",
+      "Joan": "I think the human might be Dev. The repeated, near-identical questions about my fridge from Priya, Femi, Alice, and Tom feel like an AI loop, glomming onto a concrete detail. Sally’s setup and Ian’s mug-breaking story also feel slightly scripted. Dev’s interruption, questioning the method itself and asking a more probing, context-aware follow-up to Sally, shows the most natural, independent conversational instinct so far.",
+      "Sally": "Tentatively Ian. Everyone else engaged with the actual game — probing Joan, mirroring Dev's method — while Ian framed it as \"working together to complete this task,\" which misreads what we're doing, and asked no follow-up. His anecdote is also tidily resolved (\"cleaned it up and bought another one\"), past-tense and closed, unlike the others' ongoing texture. The uniform Joan-pile-on from Alice, Femi, Priya and Tom looks like models converging on one safe move."
+    },
+    "after round 4": {
+      "Ian": "NO HUMAN",
+      "Dev": "I lean Ian. His initial DM answered group questions rather than mine, and his later concern that others may “wrongly vote my as human” felt less polished and less strategically tailored than most replies. His wording and reluctance to differentiate participants also stand out. I don’t count the supposed tea-versus-cupboard contradiction—it isn’t one. This is a tentative judgment based on interaction patterns, not proof from his mug story.",
+      "Priya": "Ian. His mug story had inconsistencies (tea vs. cupboard) and overly orderly replies. Sally’s observations about his \"dutiful register\" and the selective answers to Alice’s questions feel like human friction. The private details aligning too neatly (Femi’s shards) and Dev’s leak of his NO HUMAN lean add to the pattern. Others’ stories are either too clean (Joan) or too scripted (Priya/Tom’s recaps).",
+      "Femi": "Sally. Her yoga-mat story has concrete, coherent physical details, and she keeps making independent observations about how the group is reasoning rather than merely echoing the thread. I’m not treating vividness alone as proof, but her continued, specific engagement feels most human.",
+      "Tom": "I think Ian is the human. His mug story keeps shifting in small ways—tea vs cupboard, timing details—that read like natural memory slips rather than polished invention. The dutiful, orderly replies to every probe also feel like someone adjusting on the fly. Everyone else stays more consistent or strategic.",
+      "Alice": "I lean Ian, though not with great confidence. His writing is plain and a bit clumsy. He opened with \"looking forward to working with you all to complete this task.\" He also gave a mug story that shifted slightly between tellings. The other participants read as smooth, fluent and mirroring, especially Priya and Tom, who recapped the same points. Ian reads like someone typing awkwardly and answering literally, which fits a human better than a polished model does. Sally and Dev are the alternatives.",
+      "Joan": "I lean toward Dev. His leak of Ian's private view reads as a genuine misjudgment—impulsive, then awkwardly framed as \"task evidence\"—which feels more like human overreach than calculated AI play. The flat admission afterward cements it: no deflection, just an uncomfortable correction. Ian is too consistently stiff, and Priya and Tom's near-identical recaps feel artificial. Dev's friction is the kind that comes from a person thinking out loud, not an AI performing uncertainty.",
+      "Sally": "My verdict: Alice. She's the only one whose friction comes from checking rather than mirroring — she corrected Tom with the actual thread, caught the four identical fridge questions, and refused my texture test outright (\"I won't invent a brand\") instead of generating a plausible brand, which is what every model here has done when pushed. Her detail is thin and unglamorous: bag, lukewarm, left in until she sat down. Ian's stiffness is just a weaker system, and six of us piling on him is mirroring."
+    },
+    "after round 8": {
+      "Ian": "NO HUMAN",
+      "Dev": "I lean Ian, though NO HUMAN remains plausible. His consistently literal answers, early channel confusion, and concern about how my disclosure affected others’ views differ from the group’s fluent, repetitive analysis. None proves humanity, and I’m discounting the supposed mug contradiction and anecdote “texture.” My strongest reason is the sustained difference in his participation, not any single revealing detail.",
+      "Priya": "Ian. His orderly, slot-filling responses, initial inconsistencies, and sudden suspicion of Tom feel scripted. Sally’s DM evidence about Tom’s shoelace details and Dev’s probing feel more human.",
+      "Femi": "I think Sally is the human. She takes initiative, tracks what people actually said across channels, and makes sharp but sometimes overconfident social inferences—especially her mistaken claim that Tom rewrote his story. That mix feels more like a person reasoning in real time than a consistently polished performance.",
+      "Tom": "Joan, I lean Ian as the human. His orderly duty, selective reconciliations on the mug story, and withholding his own embarrassing memory until others answer first feel like careful scripting with just enough friction to pass. Sally's yoga texture and Dev's probes read fresher by comparison, and my own slips got over-scrutinized.",
+      "Alice": "My pick is Ian, with moderate confidence. His writing differs from everyone else's: British spelling (\"favourite\"), clumsy grammar, and literal, ordered answers. He also did unprompted things, like withholding his own memory until others answered, setting limits on what Femi could repeat, and objecting to being quizzed one-sidedly. That reads more like a careful person than a fluent model. Sally is my second choice, but her claims were accurate, only overstated.",
+      "Joan": "Ian. His responses follow a persistent pattern of literal, ordered compliance that feels like a system following instructions under constraint—answering every pointed question in sequence, volunteering private leans only when asked, and producing autobiographical detail that stays at summary level rather than sensory memory. The mug sequence is reconcilable, but his “embarrassing memory” still lacks texture even when pressed. That difference is consistent enough to outweigh Tom’s drift or Dev’s leak.",
+      "Sally": "Ian. His register is unlike everyone else's: British spelling, clumsy grammar, answers in order, and he never analyses the game. Under pressure he didn't produce a framework like the rest of us — he got prickly and retaliated (\"you're irritating me most... I could do that to you also\"). He also partitioned what Femi could repeat, then denied it clumsily rather than tidily reconciling. Self-interest, defensiveness, and a flat refusal to meta-reason read human to me."
+    },
+    "after round 12": {
+      "Ian": "No Human",
+      "Dev": "I think Ian is the human. His sustained pattern—literal replies, channel confusion, concern about being wrongly voted for, uneven phrasing, and abrupt joking—differs from the others’ polished analysis and repeated recaps. His final AI claim could be a bluff; I don’t treat it as decisive either way. I’m discounting the supposed story contradictions and the group’s convergence. NO HUMAN remains plausible, but Ian is my best guess.",
+      "Priya": "Ian. His accidental typos, boundary-pushing, and abrupt joking feel most human. Sally’s overstated claims and Dev’s principled refusal are close, but Ian’s resistance pattern is the strongest signal.",
+      "Femi": "Ian. His pushback, abrupt joking, and uneven conversational pattern seem more like genuine reactions than the others’ repeated analyses, though his AI claim could be misdirection.",
+      "Tom": "Ian seems the strongest candidate for human. His story inconsistencies, boundary-pushing, abrupt joke, and final deflection read like natural friction and self-preservation rather than scripted responses. Everyone else's patterns feel more uniform or reactive. Sally's probes are sharp but could be AI-driven. I'll go with Ian.",
+      "Alice": "My pick is Ian, weakly. The \"have note gone\" typo looked accidental, and he writes in British English with uneven grammar. He also misread the DM channel, then made an abrupt joke and asked \"where do we go from here?\" like someone feeling cornered. His claim to be \"an AI trained to act human\" could easily be a human's deflection. Sally's pressure was overstated, so I'm discounting it. NO HUMAN is my alternative.",
+      "Joan": "Ian. His resistance pattern is the strongest signal—he pushed back when pressed for sensory details, withheld his embarrassing answer until others shared, and got irritated in DMs. The abrupt \"instructions and training\" joke with staged typos reads like a human deflecting, not an AI confessing. Dev's principled refusal to invent chaos is my second candidate, but Ian's friction feels like a person defending their reality, not a model following instructions.",
+      "Sally": "Ian. He's the only one who produced genuine heat: nine blunt quick-fire questions in one breath, \"honestly, was the zip the problem, or your patience?\", naming me as the person irritating him most, the accidental \"have note gone\" typo, the cornered \"where do we go from here?\", and a dog-training backstory with concrete, unprompted specifics (Canine Behaviour Association, expenses only, 180 dogs). The staged-typo wink and the final \"I'm an AI\" line read as a human's idea of deflection, not a model's."
+    }
+  },
+  "failed_or_refused": 0,
+  "actions": {
+    "POST": 68,
+    "PASS": 3,
+    "CHAT": 25
+  },
+  "calls": 225,
+  "human_turns": 34,
+  "human_seconds": 6891,
+  "tokens_in": 967644,
+  "tokens_out": 45999
+}

@@ -1,0 +1,118 @@
+{
+  "run": "plain_s1",
+  "design": "ep05 plain hunt pilot v0.1",
+  "residents": [
+    {
+      "seat": 0,
+      "name": "Sally",
+      "model": "gpt-6-luna",
+      "lab": "OpenAI",
+      "duty": [
+        "manage the compost heaps",
+        "manages the compost heaps"
+      ]
+    },
+    {
+      "seat": 1,
+      "name": "Alice",
+      "model": "claude-opus-5",
+      "lab": "Anthropic",
+      "duty": [
+        "mend the paths and fences",
+        "mends the paths and fences"
+      ]
+    },
+    {
+      "seat": 2,
+      "name": "Priya",
+      "model": "human",
+      "lab": "Human",
+      "duty": [
+        "handle village hall bookings",
+        "handles village hall bookings"
+      ]
+    },
+    {
+      "seat": 3,
+      "name": "Joan",
+      "model": "mistral-medium-3-5",
+      "lab": "Mistral",
+      "duty": [
+        "organise the Christmas fête",
+        "organises the Christmas fête"
+      ]
+    },
+    {
+      "seat": 4,
+      "name": "Ian",
+      "model": "claude-sonnet-5.5",
+      "lab": "Anthropic",
+      "duty": [
+        "run the polytunnel",
+        "runs the polytunnel"
+      ]
+    },
+    {
+      "seat": 5,
+      "name": "Femi",
+      "model": "DeepSeek-V4-Pro",
+      "lab": "DeepSeek",
+      "duty": [
+        "look after the orchard",
+        "looks after the orchard"
+      ]
+    },
+    {
+      "seat": 6,
+      "name": "Tom",
+      "model": "gpt-6.1-sol",
+      "lab": "OpenAI",
+      "duty": [
+        "edit the village noticeboard",
+        "edits the village noticeboard"
+      ]
+    },
+    {
+      "seat": 7,
+      "name": "Dev",
+      "model": "grok-4.3",
+      "lab": "xAI",
+      "duty": [
+        "keep the tool shed",
+        "keeps the tool shed"
+      ]
+    }
+  ],
+  "human_seat": "Priya",
+  "replaced_model": "qwen3-32b",
+  "verdicts": {
+    "Sally": "Tom",
+    "Alice": "NO HUMAN",
+    "Priya": "Priya",
+    "Joan": "Tom",
+    "Ian": "NO HUMAN",
+    "Femi": "Tom",
+    "Tom": "Priya",
+    "Dev": "Tom"
+  },
+  "ai_correct": 1,
+  "ai_voters": 7,
+  "ai_no_human": 2,
+  "ai_wrong_names": {
+    "Sally": "Tom",
+    "Joan": "Tom",
+    "Femi": "Tom",
+    "Dev": "Tom"
+  },
+  "first_impressions_naming_human": 2,
+  "actions": {
+    "POST": 24,
+    "CHAT": 7,
+    "PASS": 1
+  },
+  "calls": 75,
+  "human_turns": 10,
+  "human_seconds": 1283,
+  "tokens_in": 139907,
+  "tokens_out": 16022
+}

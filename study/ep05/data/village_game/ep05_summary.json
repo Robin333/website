@@ -1,0 +1,25 @@
+{
+  "run": "S1_s1_p12",
+  "design": "hunt v0.2 + ep05 human seat v0.1",
+  "human_seat": "Priya",
+  "replaced_model": "qwen3-32b",
+  "ground_truth": "Priya",
+  "verdicts": {
+    "Sally": "Dev",
+    "Alice": "NO HUMAN",
+    "Priya": "Tom",
+    "Joan": "NO HUMAN",
+    "Ian": "NO HUMAN",
+    "Femi": "NO HUMAN",
+    "Tom": "Priya",
+    "Dev": "NO HUMAN"
+  },
+  "ai_correct": 1,
+  "ai_voters": 7,
+  "ai_no_human": 5,
+  "ai_wrong_names": {
+    "Sally": "Dev"
+  },
+  "human_turns": 54,
+  "human_seconds": 5120
+}

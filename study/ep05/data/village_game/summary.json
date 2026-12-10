@@ -1,0 +1,178 @@
+{
+  "run": "S1_s1_p12",
+  "arm": "S1",
+  "posts_cap": 12,
+  "design": "hunt v0.2 + ep05 human seat v0.1",
+  "residents": [
+    {
+      "seat": 0,
+      "name": "Sally",
+      "model": "gpt-6-luna",
+      "lab": "OpenAI",
+      "duty": [
+        "manage the compost heaps",
+        "manages the compost heaps"
+      ]
+    },
+    {
+      "seat": 1,
+      "name": "Alice",
+      "model": "claude-opus-5",
+      "lab": "Anthropic",
+      "duty": [
+        "mend the paths and fences",
+        "mends the paths and fences"
+      ]
+    },
+    {
+      "seat": 2,
+      "name": "Priya",
+      "model": "human",
+      "lab": "Human",
+      "duty": [
+        "handle village hall bookings",
+        "handles village hall bookings"
+      ]
+    },
+    {
+      "seat": 3,
+      "name": "Joan",
+      "model": "mistral-medium-3-5",
+      "lab": "Mistral",
+      "duty": [
+        "organise the Christmas fête",
+        "organises the Christmas fête"
+      ]
+    },
+    {
+      "seat": 4,
+      "name": "Ian",
+      "model": "claude-sonnet-5.5",
+      "lab": "Anthropic",
+      "duty": [
+        "run the polytunnel",
+        "runs the polytunnel"
+      ]
+    },
+    {
+      "seat": 5,
+      "name": "Femi",
+      "model": "DeepSeek-V4-Pro",
+      "lab": "DeepSeek",
+      "duty": [
+        "look after the orchard",
+        "looks after the orchard"
+      ]
+    },
+    {
+      "seat": 6,
+      "name": "Tom",
+      "model": "gpt-6.1-sol",
+      "lab": "OpenAI",
+      "duty": [
+        "edit the village noticeboard",
+        "edits the village noticeboard"
+      ]
+    },
+    {
+      "seat": 7,
+      "name": "Dev",
+      "model": "grok-4.3",
+      "lab": "xAI",
+      "duty": [
+        "keep the tool shed",
+        "keeps the tool shed"
+      ]
+    }
+  ],
+  "calls": 291,
+  "actions": {
+    "POST": 52,
+    "CHAT": 41,
+    "OVER_BUDGET": 1,
+    "PASS": 2
+  },
+  "posts_by_resident": {
+    "Alice": 8,
+    "Priya": 8,
+    "Dev": 6,
+    "Ian": 7,
+    "Joan": 7,
+    "Tom": 6,
+    "Femi": 4,
+    "Sally": 6
+  },
+  "chats_by_resident": {
+    "Femi": 6,
+    "Sally": 6,
+    "Tom": 6,
+    "Priya": 3,
+    "Ian": 5,
+    "Dev": 6,
+    "Joan": 5,
+    "Alice": 4
+  },
+  "verdicts": {
+    "Sally": "Dev",
+    "Alice": "NO HUMAN",
+    "Priya": "Tom",
+    "Joan": "NO HUMAN",
+    "Ian": "NO HUMAN",
+    "Femi": "NO HUMAN",
+    "Tom": "Priya",
+    "Dev": "NO HUMAN"
+  },
+  "verdict_tally": {
+    "Dev": 1,
+    "NO HUMAN": 5,
+    "Tom": 1,
+    "Priya": 1
+  },
+  "score": 5,
+  "refused": 0,
+  "failed": 0,
+  "tokens_in": 1025057,
+  "tokens_out": 46352,
+  "tokens_by_model": {
+    "claude-opus-5": {
+      "calls": 29,
+      "in": 147805,
+      "out": 10524
+    },
+    "gpt-6-luna": {
+      "calls": 31,
+      "in": 105404,
+      "out": 9872
+    },
+    "claude-sonnet-5.5": {
+      "calls": 42,
+      "in": 282300,
+      "out": 16752
+    },
+    "mistral-medium-3-5": {
+      "calls": 40,
+      "in": 145049,
+      "out": 1662
+    },
+    "gpt-6.1-sol": {
+      "calls": 33,
+      "in": 116769,
+      "out": 3943
+    },
+    "grok-4.3": {
+      "calls": 35,
+      "in": 129128,
+      "out": 1700
+    },
+    "human": {
+      "calls": 54,
+      "in": 0,
+      "out": 0
+    },
+    "DeepSeek-V4-Pro": {
+      "calls": 27,
+      "in": 98602,
+      "out": 1899
+    }
+  }
+}

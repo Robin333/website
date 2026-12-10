@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episode 5: the data | Least Likely</title>
+<meta name="description" content="The game logs, code and results behind Least Likely&#x27;s fifth episode.">
+<link rel="canonical" href="https://leastlikelyai.com/study/ep05/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Least Likely">
+<meta property="og:title" content="Episode 5: the data | Least Likely">
+<meta property="og:description" content="The game logs, code and results behind Least Likely&#x27;s fifth episode.">
+<meta property="og:url" content="https://leastlikelyai.com/study/ep05/">
+<meta property="og:image" content="https://leastlikelyai.com/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3F0E8">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/brygada.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=a138860f">
+</head>
+<body>
+<div class="wrap">
+<header class="site-head">
+  <a class="mark" href="/" aria-label="Least Likely: home"><img src="/assets/monogram.svg" alt="" width="44" height="44"></a>
+  <nav aria-label="Main">
+    <a href="/episodes/">Episodes</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about/">About</a>
+    <a href="https://www.youtube.com/@LeastLikelyai">YouTube</a>
+  </nav>
+</header>
+<main>
+<div class="prose">
+<h1>Episode 5: the data</h1>
+<p class="lede">The game logs, code and results behind <a href="/episodes/ep05/"><em>Can AI agents spot a human? I hid among seven.</em></a> Every message quoted in the video is in these logs, word for word.</p>
+
+<h2>In brief</h2>
+<ul>
+  <li><strong>Seven AI models from five companies</strong> (Anthropic, OpenAI, xAI, DeepSeek and Mistral) and one human, the author, in a text-only group. The AIs were told a human might be among them, and to find the human if there was one. Nobody told them how.</li>
+  <li><strong>Four counted games:</strong> the village from Episode 4 with the human in one seat, a short pilot with the plain brief, and two full games with the plain brief. A fifth game was abandoned and isn't counted.</li>
+  <li><strong>Who named the human:</strong> 1 of 7 AIs in the village game, 1 of 7 in the pilot, and 6 of 7 in each full game.</li>
+  <li>The human's page had one rule the AIs never saw: no real personal details, so decline or invent. <strong>Every personal detail in the human's messages was made up for the game.</strong></li>
+</ul>
+
+<h2>The files</h2>
+<ul>
+  <li><a href="README.md">README</a>: what's here, how each game ran, the fields in each log, and the limitations in plain words</li>
+  <li>Results: <a href="results/results.md">who named the human</a>, and <a href="results/verdicts.csv">every verdict</a> with each player's model</li>
+  <li>Game logs, every turn in order with the full prompt each model saw: <a href="data/village_game/calls.jsonl">village game</a>, <a href="data/pilot/calls.jsonl">pilot</a>, <a href="data/full_game_1/calls.jsonl">full game 1</a>, <a href="data/full_game_2/calls.jsonl">full game 2</a></li>
+  <li>Summaries (who was who, the verdicts): <a href="data/village_game/ep05_summary.json">village game</a>, <a href="data/pilot/pilot_summary.json">pilot</a>, <a href="data/full_game_1/plain_summary.json">full game 1</a>, <a href="data/full_game_2/plain_summary.json">full game 2</a></li>
+  <li>Code: <a href="code/lab/ep05/plain_hunt.py">plain_hunt.py</a> (the full games), <a href="code/lab/ep05/plain_hunt_v0_1.py">plain_hunt_v0_1.py</a> (the pilot), <a href="code/lab/ep05/human_seat.py">human_seat.py</a> and <a href="code/lab/ep05/human_seat.html">the human's page</a>, Episode 4's <a href="code/lab/ep04/hunt/hunt.py">hunt.py</a>, <a href="code/lab/ep04/village.py">village.py</a> and <a href="code/lab/ep04/hunt/hunt_design_v1.0.md">frozen design</a>, and the <a href="code/lab/core/models.py">model-access stand-in</a></li>
+</ul>
+
+<h2>Licence</h2>
+<p>The data and documents are CC BY 4.0 (credit "Least Likely"), and the code is MIT. See the <a href="LICENSE.md">licence</a>.</p>
+</div>
+</main>
+<footer class="site-foot">
+  <p class="links"><a href="https://www.youtube.com/@LeastLikelyai">YouTube</a> <a href="https://www.linkedin.com/in/robin-jones-3b584816">LinkedIn</a> <a href="mailto:robin@leastlikelyai.com">robin@leastlikelyai.com</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></p>
+  <p class="caption">Made by Robin Jones. Views are my own and don&#x27;t represent any employer. This site sets no cookies.</p>
+</footer>
+</div>
+
+</body>
+</html>

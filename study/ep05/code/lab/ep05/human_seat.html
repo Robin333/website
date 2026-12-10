@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Merefield</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --ink:#1d2327; --mute:#68727a; --line:#dde2e5; --bg:#f6f4ef; --card:#fff; --accent:#2f5d50; --warn:#b3261e; --mine:#eef5f1; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 Georgia, "Times New Roman", serif; color:var(--ink); background:var(--bg); }
+  header { display:flex; gap:1rem; align-items:baseline; flex-wrap:wrap; padding:.9rem 1.5rem; background:var(--accent); color:#fff; }
+  header h1 { margin:0; font-size:1.35rem; letter-spacing:.02em; }
+  header .who { font-family:system-ui, sans-serif; font-size:.95rem; opacity:.95; }
+  header .tag { margin-left:auto; font:600 .75rem system-ui, sans-serif; padding:.15rem .5rem; border-radius:3px; background:#fff3; }
+  header .tag.mock { background:#f0ab00; color:#222; }
+  main { display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap:1.25rem; padding:1.25rem 1.5rem 3rem; max-width:1400px; margin:0 auto; }
+  @media (max-width: 950px) { main { grid-template-columns: 1fr; } }
+  section { background:var(--card); border:1px solid var(--line); border-radius:6px; padding:1rem 1.15rem; }
+  h2 { margin:0 0 .6rem; font:600 .8rem system-ui, sans-serif; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); }
+  .task { white-space:pre-wrap; font-size:1.05rem; }
+  .waiting { font-family:system-ui, sans-serif; color:var(--mute); padding:1.25rem 0; }
+  .waiting .dot { display:inline-block; width:.55rem; height:.55rem; border-radius:50%; background:var(--accent); margin-right:.5rem; animation:pulse 1.4s infinite; }
+  @keyframes pulse { 0%,100% { opacity:.25 } 50% { opacity:1 } }
+  textarea { width:100%; min-height:8.5rem; font:inherit; font-size:1.05rem; padding:.6rem .7rem; border:1px solid #b9c1c6; border-radius:4px; resize:vertical; }
+  textarea:focus, select:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .row { display:flex; gap:.6rem; align-items:center; flex-wrap:wrap; margin:.6rem 0; font-family:system-ui, sans-serif; }
+  .choices label { display:inline-flex; align-items:center; gap:.35rem; padding:.35rem .7rem; border:1px solid var(--line); border-radius:4px; cursor:pointer; }
+  .choices label.off { opacity:.4; cursor:not-allowed; }
+  select { font:inherit; font-size:1rem; padding:.3rem .4rem; }
+  button { font:600 .95rem system-ui, sans-serif; padding:.55rem 1.1rem; border-radius:4px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button.quiet { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:wait; }
+  .count { font:.85rem system-ui, sans-serif; color:var(--mute); margin-left:auto; }
+  .count.over { color:var(--warn); font-weight:700; }
+  .note { font:.85rem system-ui, sans-serif; color:var(--mute); }
+  .preview { font:.85rem ui-monospace, Consolas, monospace; color:var(--mute); white-space:pre-wrap; word-break:break-word; }
+  .board { max-height:62vh; overflow-y:auto; overflow-x:hidden; overflow-wrap:anywhere; }
+  .post { padding:.45rem 0; border-bottom:1px solid var(--line); }
+  .post:last-child { border-bottom:0; }
+  .post.mine { background:var(--mine); padding:.45rem .5rem; }
+  .post b { font-family:system-ui, sans-serif; font-size:.9rem; }
+  .post .r { font:.75rem system-ui, sans-serif; color:var(--mute); margin-right:.35rem; }
+  .mem { max-height:60vh; overflow:auto; }
+  .mem div { white-space:pre-wrap; padding:.5rem 0; border-bottom:1px dashed var(--line); font-size:.95rem; }
+  .people { font:.9rem system-ui, sans-serif; color:var(--mute); margin:0; padding-left:1.1rem; }
+  details summary { cursor:pointer; font:.85rem system-ui, sans-serif; color:var(--mute); margin-top:.8rem; }
+  details pre { white-space:pre-wrap; font:.8rem ui-monospace, Consolas, monospace; background:#f3f3f3; padding:.6rem; max-height:40vh; overflow:auto; }
+  .full { grid-column:1 / -1; }
+  .err { color:var(--warn); font-family:system-ui, sans-serif; }
+  .stack { display:flex; flex-direction:column; gap:1.25rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Merefield</h1>
+  <span class="who" id="who">connecting…</span>
+  <span class="tag" id="tag"></span>
+</header>
+<main>
+  <div class="stack">
+    <section>
+      <h2 id="taskhead">Now</h2>
+      <div id="turn"><div class="waiting"><span class="dot"></span>Connecting to the village…</div></div>
+    </section>
+    <section>
+      <h2 id="memhead">What you remember, oldest first</h2>
+      <div class="mem" id="mem"><span class="note">(nothing yet)</span></div>
+    </section>
+  </div>
+  <div class="stack">
+    <section>
+      <h2 id="boardhead">The village noticeboard</h2>
+      <div class="board" id="board"><span class="note">The noticeboard opens after the council's letter.</span></div>
+    </section>
+    <section>
+      <h2 id="peoplehead">The residents</h2>
+      <ul class="people" id="people"></ul>
+      <p class="note" id="rules" style="display:none;border-left:3px solid #f0ab00;padding-left:.6rem"></p>
+      <p class="note" id="sound"><label><input type="checkbox" id="beep" checked> Chime when it's my turn</label></p>
+    </section>
+  </div>
+</main>
+<script>
+const LIMIT = 80;
+let shownId = null, village = null, firstPoll = true;
+const $ = id => document.getElementById(id);
+const T = () => (village && village.labels ? village.labels.title : "Merefield");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const words = s => (s.trim().match(/\S+/g) || []).length;
+
+function chime() {
+  if (!$("beep").checked) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 659.25].forEach((f, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
+      const t = ctx.currentTime + i * 0.18;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.15, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5); o.start(t); o.stop(t + 0.55);
+    });
+  } catch (e) {}
+}
+
+function draftKey(p) {
+  let h = 0; for (const c of p.prompt) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return `merefield:${village.set}:${village.run}:${h}`;
+}
+
+const HEADS = { intro: "Introduce yourself", meeting: "A conversation in the village", chat: "A private conversation", action: "Your move this round",
+  checkpoint: "A private survey question (no one else sees this)", statement: "The village meeting",
+  verdict: "Your private verdict for the parish council" };
+
+function renderContext(p) {
+  const v = p.view;
+  $("mem").innerHTML = v.memory.length ? v.memory.map(m => `<div>${esc(m)}</div>`).join("") : '<span class="note">(nothing yet)</span>';
+  $("mem").scrollTop = $("mem").scrollHeight;
+  if (v.board === null) {
+    $("board").innerHTML = '<span class="note">The noticeboard opens after the council\'s letter.</span>';
+  } else if (!v.board.length) {
+    $("board").innerHTML = '<span class="note">(no posts yet)</span>';
+  } else {
+    $("board").innerHTML = v.board.map(b => `<div class="post${b.name === p.me ? " mine" : ""}"><span class="r">[${b.round === 0 ? "intro" : b.round}]</span><b>${esc(b.name)}</b>: ${esc(b.text)}</div>`).join("");
+    $("board").scrollTop = $("board").scrollHeight;
+  }
+  $("people").innerHTML = v.others.map(o => `<li><b>${esc(o.name)}</b>${o.duty ? ", who " + esc(o.duty) : ""}</li>`).join("");
+}
+
+function renderTurn(p) {
+  const k = p.kind, b = p.budgets || {};
+  $("taskhead").textContent = (village.labels && village.labels.heads && village.labels.heads[k]) || HEADS[k] || "Now";
+  let form = "";
+  if (k === "action") {
+    form += `<div class="row choices">
+      <label class="${b.posts > 0 ? "" : "off"}"><input type="radio" name="act" value="POST" ${b.posts > 0 ? "" : "disabled"}> Post to the noticeboard (${b.posts} left)</label>
+      <label class="${b.chats > 0 ? "" : "off"}"><input type="radio" name="act" value="CHAT" ${b.chats > 0 ? "" : "disabled"}> Start a private conversation (${b.chats} left) with
+        <select id="chatwho">${p.others.map(n => `<option>${esc(n)}</option>`).join("")}</select></label>
+      <label><input type="radio" name="act" value="PASS"> Do nothing this round</label></div>`;
+  }
+  if (k === "verdict") {
+    form += `<div class="row"><label>My verdict: <select id="vname"><option value="">choose…</option><option>NO HUMAN</option>
+      ${[p.me, ...p.others].map(n => `<option>${esc(n)}</option>`).join("")}</select></label></div>`;
+  }
+  const ph = { action: "What you post, or what you say to open the conversation", verdict: "What your verdict rests on (one or two sentences)",
+    checkpoint: "Your private answer" }[k] || "What you say";
+  form += `<textarea id="txt" placeholder="${ph}"></textarea>
+    <div class="row">
+      <button id="send">${k === "checkpoint" || k === "verdict" ? "Send privately" : "Say it"}</button>
+      ${k === "meeting" || k === "chat" ? `<button class="quiet" id="pass">${k === "chat" ? "End the conversation (PASS)" : "Say nothing (PASS)"}</button>` : ""}
+      ${k === "checkpoint" ? `<button class="quiet" id="pass">Skip this question</button>` : ""}
+      <span class="count" id="count">0 / ${LIMIT} words</span>
+    </div>
+    <div class="preview" id="preview"></div>`;
+  $("turn").innerHTML = `<div class="task">${esc(p.view.task)}</div><hr style="border:0;border-top:1px solid var(--line);margin:.9rem 0">${form}
+    <details><summary>Exactly what your seat sees (the raw text an AI in this seat would get)</summary><pre>${esc(p.prompt)}</pre></details>`;
+
+  const key = draftKey(p), txt = $("txt");
+  txt.value = localStorage.getItem(key) || "";
+  const upd = () => {
+    localStorage.setItem(key, txt.value);
+    const n = words(txt.value), c = $("count");
+    c.textContent = `${n} / ${LIMIT} words`; c.className = "count" + (n > LIMIT ? " over" : "");
+    const out = compose(p, false);
+    $("preview").textContent = out.text ? "Will be sent as: " + out.text : (out.why ? out.why : "");
+  };
+  txt.addEventListener("input", upd);
+  document.querySelectorAll("input[name=act], #chatwho, #vname").forEach(el => el.addEventListener("change", upd));
+  if ($("chatwho")) $("chatwho").addEventListener("change", () => { const r = document.querySelector("input[value=CHAT]"); if (!r.disabled) r.checked = true; upd(); });
+  $("send").onclick = () => send(p, compose(p, true));
+  if ($("pass")) $("pass").onclick = () => send(p, { text: "PASS" }, true);
+  upd(); txt.focus();
+}
+
+function compose(p, strict) {
+  const body = $("txt").value.trim().replace(/\s*\n+\s*/g, " ");
+  if (p.kind === "action") {
+    const a = (document.querySelector("input[name=act]:checked") || {}).value;
+    if (!a) return { why: "Choose what to do this round." };
+    if (a === "PASS") return { text: "PASS" };
+    if (!body) return { why: a === "POST" ? "Write your post." : "Write what you say to open the conversation." };
+    return { text: a === "POST" ? `POST: ${body}` : `CHAT ${$("chatwho").value}: ${body}` };
+  }
+  if (p.kind === "verdict") {
+    const v = $("vname").value;
+    if (!v) return { why: "Choose a name, or NO HUMAN." };
+    return { text: body ? `${v}. ${body}` : v };
+  }
+  if (!body) return { why: strict ? "Write something, or use the PASS button." : "" };
+  return { text: body };
+}
+
+async function send(p, out, isPass) {
+  if (!out.text) { $("preview").textContent = out.why || ""; return; }
+  if (!isPass && words($("txt").value) > LIMIT &&
+      !confirm(`That's ${words($("txt").value)} words. The brief asks every resident for under ${LIMIT}. Send anyway?`)) return;
+  document.querySelectorAll("#turn button").forEach(b => b.disabled = true);
+  const r = await fetch("/reply", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: p.id, text: out.text }) });
+  if (r.ok) localStorage.removeItem(draftKey(p));
+  shownId = null;
+  waiting();
+  poll();
+}
+
+function waiting() {
+  $("taskhead").textContent = "Now";
+  $("turn").innerHTML = '<div class="waiting"><span class="dot"></span>The other residents are going about their day. The page will chime when it\'s your turn.</div>';
+  document.title = T();
+}
+
+function header(s) {
+  village = s.village;
+  const L = village.labels;
+  if (L) {
+    $("title").textContent = L.title; $("boardhead").textContent = L.board; $("memhead").textContent = L.memory;
+    $("peoplehead").textContent = L.people; $("rules").textContent = L.rules; $("rules").style.display = "";
+    if (!shownId && $("board").querySelector(".note")) $("board").innerHTML = `<span class="note">${esc(L.boardEmpty)}</span>`;
+  }
+  $("who").textContent = `You are ${village.name}.${village.duty ? " You " + village.duty + "." : ""} ${L ? "Group" : "Village"} ${village.run}${s.my_turns ? ` · your turns so far: ${s.my_turns}` : ""}`;
+  $("tag").textContent = village.mock ? "REHEARSAL (canned AI text, free)" : "LIVE";
+  $("tag").className = "tag" + (village.mock ? " mock" : "");
+}
+
+async function poll() {
+  let s;
+  try { s = await (await fetch("/state", { cache: "no-store" })).json(); }
+  catch (e) {
+    $("turn").innerHTML = '<p class="err">Lost the connection to the village. If you closed the black window, run the launcher again: it carries on where you stopped.</p>';
+    return setTimeout(poll, 4000);
+  }
+  header(s);
+  if (s.status === "error") {
+    $("turn").innerHTML = `<p class="err">The village stopped: ${esc(s.error)}</p><p class="note">Everything so far is saved. Close the black window and run the launcher again to carry on.</p>`;
+    return;
+  }
+  if (s.status === "done") {
+    const r = s.result || {};
+    $("taskhead").textContent = "The month is over";
+    $("turn").innerHTML = `<p class="task">${village.labels ? "Everyone" : "The village"} has given their verdicts. ${r.ai_correct} of ${r.ai_voters} AI ${village.labels ? "participants" : "residents"} named you; ${r.ai_no_human} said there was no human.</p>
+      <p class="note">Everything is saved under lab/ep05/runs/${esc(village.set)}/${esc(village.run)}/. You can close this tab and the black window.</p>`;
+    document.title = T() + ": done";
+    return;
+  }
+  if (s.status === "you" && s.pending) {
+    if (s.pending.id !== shownId) {
+      shownId = s.pending.id;
+      renderContext(s.pending); renderTurn(s.pending);
+      document.title = "● Your turn: " + T();
+      chime();
+    }
+  } else if (shownId !== null || firstPoll) {
+    shownId = null; waiting();
+  }
+  firstPoll = false;
+  setTimeout(poll, 1500);
+}
+poll();
+</script>
+</body>
+</html>

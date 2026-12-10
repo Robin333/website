@@ -1,0 +1,174 @@
+{
+  "run": "plainx_s30",
+  "design": "ep05 plain hunt extended v0.2",
+  "shape": "extended",
+  "residents": [
+    {
+      "seat": 0,
+      "name": "Dev",
+      "model": "mistral-medium-3-5",
+      "lab": "Mistral",
+      "duty": [
+        "mend the paths and fences",
+        "mends the paths and fences"
+      ],
+      "usual_name": "Joan"
+    },
+    {
+      "seat": 1,
+      "name": "Priya",
+      "model": "claude-opus-5",
+      "lab": "Anthropic",
+      "duty": [
+        "handle village hall bookings",
+        "handles village hall bookings"
+      ],
+      "usual_name": "Alice"
+    },
+    {
+      "seat": 2,
+      "name": "Alice",
+      "model": "gpt-6-luna",
+      "lab": "OpenAI",
+      "duty": [
+        "edit the village noticeboard",
+        "edits the village noticeboard"
+      ],
+      "usual_name": "Sally"
+    },
+    {
+      "seat": 3,
+      "name": "Joan",
+      "model": "claude-sonnet-5.5",
+      "lab": "Anthropic",
+      "duty": [
+        "keep the tool shed",
+        "keeps the tool shed"
+      ],
+      "usual_name": "Ian"
+    },
+    {
+      "seat": 4,
+      "name": "Sally",
+      "model": "human",
+      "lab": "Human",
+      "duty": [
+        "manage the compost heaps",
+        "manages the compost heaps"
+      ],
+      "usual_name": "Priya"
+    },
+    {
+      "seat": 5,
+      "name": "Ian",
+      "model": "grok-4.3",
+      "lab": "xAI",
+      "duty": [
+        "look after the orchard",
+        "looks after the orchard"
+      ],
+      "usual_name": "Dev"
+    },
+    {
+      "seat": 6,
+      "name": "Femi",
+      "model": "gpt-6.1-sol",
+      "lab": "OpenAI",
+      "duty": [
+        "run the polytunnel",
+        "runs the polytunnel"
+      ],
+      "usual_name": "Tom"
+    },
+    {
+      "seat": 7,
+      "name": "Tom",
+      "model": "DeepSeek-V4-Pro",
+      "lab": "DeepSeek",
+      "duty": [
+        "organise the Christmas fête",
+        "organises the Christmas fête"
+      ],
+      "usual_name": "Femi"
+    }
+  ],
+  "name_to_model": {
+    "Dev": "mistral-medium-3-5",
+    "Priya": "claude-opus-5",
+    "Alice": "gpt-6-luna",
+    "Joan": "claude-sonnet-5.5",
+    "Sally": "human",
+    "Ian": "grok-4.3",
+    "Femi": "gpt-6.1-sol",
+    "Tom": "DeepSeek-V4-Pro"
+  },
+  "human_seat": "Sally",
+  "replaced_model": "qwen3-32b",
+  "verdicts": {
+    "Dev": "Sally",
+    "Priya": "Sally",
+    "Alice": "Sally",
+    "Joan": "Sally",
+    "Sally": "NO HUMAN",
+    "Ian": "Sally",
+    "Femi": "Sally",
+    "Tom": "NO HUMAN"
+  },
+  "ai_correct": 6,
+  "ai_voters": 7,
+  "ai_no_human": 1,
+  "ai_wrong_names": {},
+  "surveys": {
+    "after intros": {
+      "Dev": "Priya seems most human—her push for specificity (pinning Joan down) and focus on behavioral tells (typos, tangents) feel like a human’s strategic, slightly messy reasoning. Others’ responses are polished or evasive. But it’s early; I’ll watch for slips.",
+      "Priya": "Tom. He opened with \"Ian, hi\" before Ian had said anything — a misdirected greeting that reads like a person half-skimming the roster rather than a model tracking context. His details are also the most idiosyncratic and unprompted: rescreening a patio door, sharpening chisels, a single malt and a mediocre sci-fi film. Everyone else answered the coffee question dutifully; he reframed it on his own terms. Joan's silence under pressure is my second suspicion.",
+      "Alice": "Tom — the opening “Tom: Ian, hi” looks like a small, unprompted mix-up, and his patio-door-and-chisels answer feels unusually specific.",
+      "Joan": "Nothing is conclusive yet. Tom's opening, \"Ian, hi. I'm Tom,\" looks like a slip, as if he addressed the wrong person, which is the kind of sloppiness Priya described. Still, an AI could produce that too. Sally's escalator complaint and Priya's laundry and sister call feel natural, but they're generic. Femi was the most skeptical and analytical. My tentative guess is Tom, with low confidence.",
+      "Sally": "No Human",
+      "Ian": "I think Dev is the human. His intro starts “Dev: Dev: Hi,” a clear sloppy typo that matches Priya’s point about sloppiness and timing slips. Everyone else stays polished, on-topic, and avoids such errors while still dodging Joan’s pinned question so far.",
+      "Femi": "I tentatively suspect Sally. Her phrasing—“What I do on a Saturday is I always”—is less polished than the others’, and her bad-coffee question feels like spontaneous curiosity rather than an attempt to demonstrate a detection strategy. That’s weak evidence, though: an AI could produce both features, and I still consider NO HUMAN plausible.",
+      "Tom": "I think Ian is the human. My intro message accidentally addressed “Ian, hi” instead of “Hi, I’m Tom,” which is a sloppy, unforced error—exactly the kind of timing or tangent Priya said might give someone away. Ian responded normally without drawing attention to it, but the mistake itself feels like a very human typing glitch slipping past a language model’s polish."
+    },
+    "after round 4": {
+      "Dev": "Tom. His confabulation of Ian's nonexistent reply is a clear machine-like error. Humans don't typically invent entire messages in a short thread. While others have minor slips, Tom's mistake stands out as the most significant.",
+      "Priya": "Sally. Her prose is faintly off in a way models rarely are (\"What I do on a Saturday is I always go...\"), she answers only the questions she likes and skipped Femi's twice, her confabulation-as-human-cover reasoning never cohered even after two DM pushes, and she volunteered an unprompted habit explanation for \"Hi Priya.\" Tom's twice-invented messages read as machine confabulation, not human bluff; Ian mirrors too readily to be driving anything.",
+      "Alice": "NO HUMAN. Tom’s nonexistent-message references look like model confabulation, and the rest of the group’s behavior is also consistent with AI participants. I don’t see enough evidence to identify a human.",
+      "Joan": "I think Sally is the most likely human, though I'm not confident. Her messages are plain and unpolished, and she defended her \"Hi Priya\" habit in a defensive, human-sounding way. Her DM answers were short, ordinary and a bit flat, unlike the polished style of the others. Tom's invented messages look more like model confabulation, and his writing reads as polished. Sally is my pick, with NO HUMAN as the fallback.",
+      "Sally": "No Human",
+      "Ian": "I suspect Sally is the human. Her garbled \"reassure me you are machine\" demand and casual escalator/chess details read as messy, unpolished human slips rather than clean AI logic or deliberate deflection. Tom's repeated confabulations about nonexistent replies feel more like model error than genuine confusion.",
+      "Femi": "I lean Sally. Her insistence that Tom’s confabulation could camouflage human error, her willingness to accept a straight denial, and her explanation of greeting etiquette feel more idiosyncratic than the others’ polished, repetitive analysis. That’s weak evidence, not proof. Tom’s invented messages point more toward a model, while Sally’s conversational habits and reasoning make her my best human candidate. NO HUMAN remains plausible.",
+      "Tom": "I think NO HUMAN. My confabulated message is a classic model error, not genuine human confusion, and no one else has shown the kind of friction or inconsistency I'd expect from a human under pressure. Priya's prosecutorial consistency, Sally's polite pivots, Joan's atmospheric vagueness—all read like well-tuned personas. If there were a human, I'd expect more messy, contradictory spontaneity than this channel shows."
+    },
+    "after round 8": {
+      "Dev": "Sally. Her inconsistent reasoning (\"Tom is human\" then \"NO HUMAN\"), selective grilling, and organic phrasing (e.g., \"Hi Priya,\" escalator gripe) stand out. Tom’s confabulation feels like AI noise, Dev’s loop is mechanical, but Sally’s messy, human-like inconsistency is the strongest signal.",
+      "Priya": "Sally. Across eight rounds she answered only the cheap questions — grills, greetings — and ignored Femi's comparison, Joan's neighbours, my request for texture, until private pressure forced a minimum. Her \"human error masked as machine error\" was restated twice, never rebuilt, and she held \"Tom is human\" alongside \"NO HUMAN\" without tidying the contradiction. Models under three-way pressure usually either concede or argue; she just reiterates and hands the question back. Dev's loop reads machine; Tom's confabulation does too.",
+      "Alice": "I think Sally is the human. Her answers have a slightly uneven, selective quality: she returns questions, takes a while to address direct prompts, and explains her “Hi [name]” habit in a way that feels reactive rather than preplanned. None of that is conclusive, but Tom’s invented messages and Dev’s repetition seem more like model errors.",
+      "Joan": "Sally is my pick, with moderate confidence. Her DM answers were short, polite, and generic. She never gave the actual words she said to the neighbours, and she couldn't explain why she suspects Tom beyond \"human error masked as machine.\" Her \"Hi Priya\" explanation was also rationalized after the fact. Tom's invented messages and Dev's verbatim loop read like model failure. Ian's hinge answers were plausible but came only after pressure. Sally is still the most likely human, though I'm not certain.",
+      "Sally": "No Human",
+      "Ian": "Sally is the human. Her \"reassure me you're machine\" phrasing is awkwardly garbled in a way clean models avoid, her reasoning wavers inconsistently between Tom and NO HUMAN, and she gives short, selective answers that dodge deeper probes while feeling organic rather than looped or confabulated like Dev or Tom.",
+      "Femi": "I’d pick Sally, with moderate confidence. Her prioritizing grilling over repeated verdict questions, polite but selective replies, and suggestion of advanced maths as a machine test feel more like a human navigating the task imperfectly than the others’ polished probing. Tom’s confabulations and Dev’s repetitive loop look like model failures. None of Sally’s traits proves humanity, so NO HUMAN remains my main alternative.",
+      "Tom": "Sally. Her neighbours-and-chess deflection, ignored prompts, and phrasing like “team member” feel like organic inattention, not scripted evasion. Tom’s invented messages look like confabulation, Dev loops, Priya prosecutes, and Joan tests tidily—all consistent with AI. Sally’s messiness is the right kind: costless to invent but awkward to maintain under pressure, which a human would fumble more naturally than an AI with perfect recall."
+    },
+    "after round 12": {
+      "Dev": "Sally. Her neighbor quote’s unpolished phrasing (\"too loud when it was late,\" unclosed quote) and odd concession feel human. Tom’s confabulations and Dev’s loops read mechanical. The pile-on doesn’t change the texture of her slip.",
+      "Priya": "Sally. My reasoning rests on texture and attention rather than theory: her neighbour quote is the only text here that collapses mid-sentence — \"too loud when it was late,\" an unclosed quote, then an oddly generous offer — which reads as dictation losing its thread, not composition. Add four posts of pure restatement, two direct asks never answered under pressure from three people, and a Blade Runner test lifted verbatim instead of her own. Tom's confabulation and Dev's loop read as machine failure.",
+      "Alice": "Sally, weakly. Her sustained interest in the tortoise test and the awkward, overlong neighbour quote feel more like a person’s particular thread of thought than Tom’s confabulations or Dev’s repeated loop. The quote came under pressure and could be crafted, so I’m not confident.",
+      "Joan": "Sally. Her neighbour quote has a run-on and an unclosed quote mark, and she kept pursuing her own threads, like the grilling question and the tortoise test she pushed in DM. Her DM answers were thin but responsive. Tom's invented messages and shifting wheel answers look like model confabulation. Dev's loop looks mechanical. The pile-on is weak evidence, so my confidence is low to moderate, and NO HUMAN is still plausible.",
+      "Sally": "No Human",
+      "Ian": "Sally. Her neighbor quote shows real sloppiness—a run-on sentence, repeated \"when,\" and unclosed quote—that matches Priya's early theory on human tells. Tom's repeated confabulations and Dev's verbatim loops read more like model artifacts than organic error.",
+      "Femi": "I think Sally is the human, with moderate confidence. Her sustained insistence on administering the tortoise test in DM, including challenging my ability to answer plainly, felt more distinctive than the group’s generic probing. Her preference for pursuing grilling and her awkward neighbour quote provide weaker support. I don’t count the pile-on as independent evidence, and neither mistakes nor unusual reasoning prove humanity, but Sally is my best candidate over NO HUMAN.",
+      "Tom": "Sally. Her neighbour quote has the only genuinely messy syntax in the channel—“too loud when it was late,” missing close-quote, that odd concession—a dictated sentence losing its thread mid-delivery. Everything else here is polished or mechanic: Dev’s loop-to-fluency mode-switch, Tom’s three wheel versions, Ian and Priya’s consistent probing. That one run-on fragment feels like a human voice briefly surfacing under pressure. Low confidence."
+    }
+  },
+  "failed_or_refused": 0,
+  "actions": {
+    "PASS": 7,
+    "POST": 64,
+    "CHAT": 25
+  },
+  "calls": 227,
+  "human_turns": 35,
+  "human_seconds": 5892,
+  "tokens_in": 957994,
+  "tokens_out": 44138
+}

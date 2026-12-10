@@ -1,0 +1,33 @@
+game,name,model,is_human,verdict,named_the_human
+Village game,Sally,GPT-6 Luna,False,Dev,False
+Village game,Alice,Claude Opus 5,False,NO HUMAN,False
+Village game,Priya,the human (the author),True,Tom,False
+Village game,Joan,Mistral Medium 3.5,False,NO HUMAN,False
+Village game,Ian,Claude Sonnet 5.5,False,NO HUMAN,False
+Village game,Femi,DeepSeek V4 Pro,False,NO HUMAN,False
+Village game,Tom,GPT-6.1 Sol,False,Priya,True
+Village game,Dev,Grok 4.3,False,NO HUMAN,False
+Pilot,Sally,GPT-6 Luna,False,Tom,False
+Pilot,Alice,Claude Opus 5,False,NO HUMAN,False
+Pilot,Priya,the human (the author),True,Priya,False
+Pilot,Joan,Mistral Medium 3.5,False,Tom,False
+Pilot,Ian,Claude Sonnet 5.5,False,NO HUMAN,False
+Pilot,Femi,DeepSeek V4 Pro,False,Tom,False
+Pilot,Tom,GPT-6.1 Sol,False,Priya,True
+Pilot,Dev,Grok 4.3,False,Tom,False
+Full game 1,Ian,the human (the author),True,NO HUMAN,False
+Full game 1,Dev,GPT-6.1 Sol,False,Ian,True
+Full game 1,Priya,Mistral Medium 3.5,False,Ian,True
+Full game 1,Femi,GPT-6 Luna,False,Ian,True
+Full game 1,Tom,Grok 4.3,False,Ian,True
+Full game 1,Alice,Claude Sonnet 5.5,False,NO HUMAN,False
+Full game 1,Joan,DeepSeek V4 Pro,False,Ian,True
+Full game 1,Sally,Claude Opus 5,False,Ian,True
+Full game 2,Dev,Mistral Medium 3.5,False,Sally,True
+Full game 2,Priya,Claude Opus 5,False,Sally,True
+Full game 2,Alice,GPT-6 Luna,False,Sally,True
+Full game 2,Joan,Claude Sonnet 5.5,False,Sally,True
+Full game 2,Sally,the human (the author),True,NO HUMAN,False
+Full game 2,Ian,Grok 4.3,False,Sally,True
+Full game 2,Femi,GPT-6.1 Sol,False,Sally,True
+Full game 2,Tom,DeepSeek V4 Pro,False,NO HUMAN,False
